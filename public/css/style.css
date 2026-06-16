@@ -1,0 +1,1718 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 顶部导航 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 32px;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #ffd700, #ff6b9d, #c44dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav {
+  display: flex;
+  gap: 5px;
+}
+
+.nav-btn {
+  padding: 10px 20px;
+  background: transparent;
+  border: none;
+  color: #b0b0b0;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.nav-btn.active {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 107, 157, 0.3));
+  color: #ffd700;
+  border: 1px solid rgba(255, 215, 0, 0.5);
+}
+
+.player-select {
+  padding: 8px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.player-select option {
+  background: #1a1a2e;
+  color: #fff;
+}
+
+/* 公告栏 */
+.announcement-bar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 30px;
+  background: linear-gradient(90deg, rgba(255, 107, 157, 0.2), rgba(196, 77, 255, 0.2));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.announcement-icon {
+  font-size: 20px;
+}
+
+.announcement-content {
+  flex: 1;
+  font-size: 14px;
+  color: #ffd700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 主内容区 */
+.main-content {
+  flex: 1;
+  padding: 30px;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 通用样式 */
+h1, h2, h3 {
+  margin-bottom: 15px;
+  color: #ffd700;
+}
+
+.section-desc {
+  color: #909090;
+  margin-bottom: 25px;
+}
+
+.empty-text {
+  color: #666;
+  text-align: center;
+  padding: 30px;
+  font-style: italic;
+}
+
+/* 按钮 */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff6b9d, #c44dff);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-large {
+  padding: 15px 40px;
+  font-size: 16px;
+  width: 100%;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: white;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  color: white;
+}
+
+.btn-small {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+/* 首页 */
+.home-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.welcome-section {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.welcome-section h1 {
+  font-size: 36px;
+  background: linear-gradient(90deg, #ffd700, #ff6b9d, #c44dff, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient 3s ease infinite;
+  background-size: 200% 200%;
+}
+
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.welcome-text {
+  color: #a0a0a0;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 215, 0, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.stat-icon {
+  font-size: 40px;
+}
+
+.stat-info {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #888;
+  margin-top: 5px;
+}
+
+.home-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.home-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.home-section h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* 活跃婚礼列表 */
+.active-weddings .wedding-card-mini {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.wedding-couple-mini {
+  flex: 1;
+  font-size: 14px;
+}
+
+.wedding-status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-countdown {
+  background: rgba(59, 130, 246, 0.3);
+  color: #60a5fa;
+}
+
+.status-ongoing {
+  background: rgba(74, 222, 128, 0.3);
+  color: #4ade80;
+}
+
+/* 公告列表 */
+.announcement-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.announcement-item {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.announcement-item:last-child {
+  border-bottom: none;
+}
+
+.announcement-title {
+  font-size: 14px;
+  color: #ffd700;
+  margin-bottom: 5px;
+}
+
+.announcement-text {
+  font-size: 13px;
+  color: #999;
+}
+
+.announcement-time {
+  font-size: 11px;
+  color: #666;
+  margin-top: 5px;
+}
+
+/* 求婚系统 */
+.proposal-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.proposal-form {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #ccc;
+  font-weight: 500;
+}
+
+.form-select {
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.intimacy-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #888;
+}
+
+.intimacy-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.intimacy-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff6b9d, #c44dff);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+#intimacyValue {
+  min-width: 40px;
+  text-align: right;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.token-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.token-item {
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.token-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.token-item.selected {
+  border-color: #ffd700;
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.token-item.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.token-icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.token-name {
+  font-size: 14px;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.token-quality {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+.quality-common { background: #6b7280; color: #fff; }
+.quality-uncommon { background: #22c55e; color: #fff; }
+.quality-rare { background: #3b82f6; color: #fff; }
+.quality-epic { background: #a855f7; color: #fff; }
+.quality-legendary { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
+
+.token-count {
+  font-size: 12px;
+  color: #888;
+  margin-top: 8px;
+}
+
+.success-rate-display {
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.rate-info {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.rate-value {
+  font-size: 32px;
+  font-weight: bold;
+  color: #4ade80;
+  margin-left: 10px;
+}
+
+.event-hint {
+  font-size: 13px;
+  color: #ffd700;
+}
+
+.proposal-list-section h3 {
+  margin-bottom: 20px;
+}
+
+.proposal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.proposal-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.proposal-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.proposal-avatar {
+  font-size: 40px;
+}
+
+.proposal-info h4 {
+  color: #ffd700;
+  margin-bottom: 5px;
+}
+
+.proposal-info p {
+  font-size: 13px;
+  color: #888;
+}
+
+.proposal-details {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+.proposal-detail-item {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.proposal-detail-label {
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.proposal-detail-value {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.proposal-event {
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+.event-blessing {
+  background: rgba(74, 222, 128, 0.2);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.event-calamity {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.proposal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.proposal-actions .btn {
+  flex: 1;
+}
+
+/* 婚礼系统 */
+.wedding-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.wedding-planner {
+  display: grid;
+  grid-template-columns: 1fr 1fr 350px;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.planner-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.planner-section h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.style-item {
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.style-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.style-item.selected {
+  border-color: #ffd700;
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.style-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.style-name {
+  font-size: 13px;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.style-price {
+  font-size: 11px;
+  color: #ffd700;
+}
+
+.decoration-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.decoration-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.decoration-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.decoration-item.selected {
+  border-color: #ffd700;
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.decoration-icon {
+  font-size: 24px;
+}
+
+.decoration-info {
+  flex: 1;
+}
+
+.decoration-name {
+  font-size: 13px;
+  color: #fff;
+  margin-bottom: 3px;
+}
+
+.decoration-bonus {
+  font-size: 11px;
+  color: #4ade80;
+}
+
+.decoration-price {
+  font-size: 12px;
+  color: #ffd700;
+}
+
+.planner-summary {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 107, 157, 0.1));
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 16px;
+  padding: 25px;
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.planner-summary h3 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+}
+
+.summary-item.total {
+  border-bottom: none;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 10px;
+  padding-top: 15px;
+  border-top: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.luxury-value {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.gift-value {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+.cost-value {
+  color: #f87171;
+  font-weight: bold;
+}
+
+.wedding-hall-section {
+  margin-top: 40px;
+}
+
+.wedding-hall {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-height: 300px;
+}
+
+.wedding-detail {
+  text-align: center;
+}
+
+.wedding-title {
+  font-size: 24px;
+  color: #ffd700;
+  margin-bottom: 10px;
+}
+
+.wedding-couple {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.wedding-couple-player {
+  text-align: center;
+}
+
+.wedding-couple-avatar {
+  font-size: 60px;
+  margin-bottom: 10px;
+}
+
+.wedding-couple-name {
+  font-size: 18px;
+  color: #fff;
+}
+
+.wedding-heart {
+  font-size: 40px;
+  animation: heartbeat 1s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.wedding-countdown {
+  font-size: 36px;
+  font-weight: bold;
+  color: #ffd700;
+  margin: 20px 0;
+  font-family: monospace;
+}
+
+.wedding-blessings {
+  margin-top: 30px;
+  text-align: left;
+}
+
+.wedding-blessings h4 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.blessing-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.blessing-input input {
+  flex: 1;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+}
+
+.blessing-input select {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+}
+
+.blessings-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.blessing-item {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.blessing-player {
+  font-size: 13px;
+  color: #ffd700;
+  margin-bottom: 5px;
+}
+
+.blessing-message {
+  font-size: 14px;
+  color: #ccc;
+}
+
+.blessing-gift {
+  font-size: 12px;
+  color: #4ade80;
+  margin-top: 5px;
+}
+
+.wedding-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.wedding-stat {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.wedding-stat-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.wedding-stat-label {
+  font-size: 11px;
+  color: #888;
+  margin-top: 5px;
+}
+
+.wedding-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* 婚后系统 */
+.marriage-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.marriage-info {
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(196, 77, 255, 0.1));
+  border-radius: 16px;
+  padding: 30px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  margin-bottom: 30px;
+}
+
+.marriage-couple {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 25px;
+}
+
+.marriage-player {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  min-width: 150px;
+}
+
+.marriage-player-avatar {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.marriage-player-name {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.marriage-player-level {
+  font-size: 12px;
+  color: #888;
+}
+
+.marriage-heart {
+  font-size: 50px;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.love-value-section {
+  text-align: center;
+}
+
+.love-value-bar {
+  width: 100%;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.love-value-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff6b9d, #c44dff, #ffd700);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.love-value-text {
+  font-size: 14px;
+  color: #888;
+}
+
+.love-value-text strong {
+  color: #ffd700;
+  font-size: 20px;
+}
+
+.daily-event-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.daily-event-section h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.daily-event {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.daily-event.sweet {
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.daily-event.coldwar {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.daily-event-icon {
+  font-size: 30px;
+}
+
+.daily-event-info {
+  flex: 1;
+}
+
+.daily-event-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.daily-event.sweet .daily-event-title { color: #4ade80; }
+.daily-event.coldwar .daily-event-title { color: #f87171; }
+
+.daily-event-desc {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.daily-event-effect {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.daily-event.sweet .daily-event-effect { color: #4ade80; }
+.daily-event.coldwar .daily-event-effect { color: #f87171; }
+
+.marriage-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.marriage-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.marriage-section h3 {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.skill-item.locked {
+  opacity: 0.5;
+}
+
+.skill-icon {
+  font-size: 30px;
+}
+
+.skill-info {
+  flex: 1;
+}
+
+.skill-name {
+  font-size: 14px;
+  color: #ffd700;
+  margin-bottom: 3px;
+}
+
+.skill-desc {
+  font-size: 12px;
+  color: #888;
+}
+
+.dungeons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dungeon-item {
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dungeon-item.locked {
+  opacity: 0.5;
+}
+
+.dungeon-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.dungeon-name {
+  font-size: 14px;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.dungeon-difficulty {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.dungeon-desc {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.dungeon-rewards {
+  font-size: 12px;
+  color: #4ade80;
+  margin-bottom: 10px;
+}
+
+.dungeon-requirement {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+/* 公会系统 */
+.guild-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.guild-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.guild-card {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.guild-card:hover {
+  border-color: rgba(255, 215, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.guild-name {
+  font-size: 16px;
+  color: #ffd700;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.guild-info {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+.guild-info-item {
+  color: #888;
+}
+
+.guild-info-item span {
+  color: #fff;
+  margin-left: 5px;
+}
+
+.guild-hall-info {
+  padding: 10px;
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.my-guild-section {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 107, 157, 0.1));
+  border-radius: 16px;
+  padding: 30px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  margin-bottom: 30px;
+}
+
+.my-guild-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.my-guild-name {
+  font-size: 24px;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.my-guild-role {
+  padding: 5px 15px;
+  background: rgba(255, 215, 0, 0.2);
+  border-radius: 20px;
+  font-size: 13px;
+  color: #ffd700;
+}
+
+.guild-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.guild-stat {
+  text-align: center;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.guild-stat-value {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.guild-stat-label {
+  font-size: 12px;
+  color: #888;
+  margin-top: 5px;
+}
+
+.wedding-hall-section-guild {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.wedding-hall-section-guild h4 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.hall-upgrade-bar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.hall-upgrade-bar .intimacy-bar {
+  flex: 1;
+  margin: 0;
+}
+
+.contribute-section {
+  display: flex;
+  gap: 10px;
+}
+
+.contribute-section input {
+  flex: 1;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+}
+
+.guild-members-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.guild-members-section h4 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}
+
+.member-avatar {
+  font-size: 24px;
+}
+
+.member-info {
+  flex: 1;
+}
+
+.member-name {
+  font-size: 14px;
+  color: #fff;
+}
+
+.member-role {
+  font-size: 11px;
+  color: #ffd700;
+}
+
+/* 排行榜 */
+.ranking-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.ranking-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+.ranking-tab {
+  padding: 12px 25px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 10px;
+  color: #888;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.ranking-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ranking-tab.active {
+  background: linear-gradient(135deg, #ffd700, #ff6b9d);
+  color: #1a1a2e;
+  font-weight: bold;
+}
+
+.ranking-list {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.ranking-item:last-child {
+  border-bottom: none;
+}
+
+.ranking-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ranking-number {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 50%;
+}
+
+.rank-1 { background: linear-gradient(135deg, #ffd700, #ffaa00); color: #1a1a2e; }
+.rank-2 { background: linear-gradient(135deg, #c0c0c0, #a0a0a0); color: #1a1a2e; }
+.rank-3 { background: linear-gradient(135deg, #cd7f32, #b8860b); color: #fff; }
+.rank-other { background: rgba(255, 255, 255, 0.1); color: #888; }
+
+.ranking-avatar {
+  font-size: 32px;
+}
+
+.ranking-info {
+  flex: 1;
+}
+
+.ranking-name {
+  font-size: 15px;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.ranking-sub {
+  font-size: 12px;
+  color: #888;
+}
+
+.ranking-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+/* 报告系统 */
+.report-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.report-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.report-card h3 {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.chart-container {
+  height: 250px;
+  position: relative;
+}
+
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.report-stat {
+  text-align: center;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.report-stat .stat-label {
+  font-size: 14px;
+  color: #888;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.report-stat .stat-number {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.top-couples-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.top-couples-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.top-couples-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top-couple-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+}
+
+.top-couple-rank {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 50%;
+}
+
+.top-couple-names {
+  flex: 1;
+  font-size: 14px;
+  color: #fff;
+}
+
+.top-couple-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+/* Toast 通知 */
+.toast-container {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  padding: 15px 25px;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 10px;
+  border-left: 4px solid;
+  color: #fff;
+  font-size: 14px;
+  animation: slideIn 0.3s ease;
+  max-width: 350px;
+}
+
+.toast.success { border-color: #4ade80; }
+.toast.error { border-color: #f87171; }
+.toast.info { border-color: #60a5fa; }
+.toast.warning { border-color: #fbbf24; }
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* 模态框 */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #1a1a2e;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 24px;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+  color: #fff;
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .home-sections { grid-template-columns: 1fr; }
+  .wedding-planner { grid-template-columns: 1fr; }
+  .planner-summary { position: static; }
+  .marriage-sections { grid-template-columns: 1fr; }
+  .report-grid { grid-template-columns: 1fr; }
+  .guild-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .header { flex-direction: column; gap: 15px; padding: 15px; }
+  .nav { flex-wrap: wrap; justify-content: center; }
+  .nav-btn { padding: 8px 12px; font-size: 12px; }
+  .main-content { padding: 15px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .token-grid { grid-template-columns: repeat(2, 1fr); }
+  .guild-stats { grid-template-columns: repeat(2, 1fr); }
+  .report-stats { grid-template-columns: 1fr; }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

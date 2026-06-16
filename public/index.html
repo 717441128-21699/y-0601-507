@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>魔法世界婚礼系统</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部导航 -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">💒</span>
+        <span class="logo-text">魔法婚礼系统</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="home">🏠 首页</button>
+        <button class="nav-btn" data-tab="proposal">💍 求婚</button>
+        <button class="nav-btn" data-tab="wedding">🎊 婚礼</button>
+        <button class="nav-btn" data-tab="marriage">💕 婚后</button>
+        <button class="nav-btn" data-tab="guild">🏰 公会</button>
+        <button class="nav-btn" data-tab="ranking">🏆 排行榜</button>
+        <button class="nav-btn" data-tab="report">📊 报告</button>
+      </nav>
+      <div class="player-info">
+        <select id="playerSelect" class="player-select"></select>
+      </div>
+    </header>
+
+    <!-- 公告栏 -->
+    <div class="announcement-bar" id="announcementBar">
+      <div class="announcement-icon">📢</div>
+      <div class="announcement-content" id="announcementContent">欢迎来到魔法世界婚礼系统！</div>
+    </div>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- 首页 -->
+      <section class="tab-content active" id="tab-home">
+        <div class="home-container">
+          <div class="welcome-section">
+            <h1>✨ 欢迎来到魔法婚礼系统 ✨</h1>
+            <p class="welcome-text">在这个神奇的魔法世界里，寻找你的灵魂伴侣，举办一场梦幻般的婚礼！</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">👫</div>
+              <div class="stat-info">
+                <div class="stat-value" id="statPlayers">-</div>
+                <div class="stat-label">在线玩家</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">💑</div>
+              <div class="stat-info">
+                <div class="stat-value" id="statMarriages">-</div>
+                <div class="stat-label">已婚夫妇</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🎪</div>
+              <div class="stat-info">
+                <div class="stat-value" id="statWeddings">-</div>
+                <div class="stat-label">今日婚礼</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🏰</div>
+              <div class="stat-info">
+                <div class="stat-value" id="statGuilds">-</div>
+                <div class="stat-label">公会数量</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-sections">
+            <div class="home-section">
+              <h2>🔥 正在进行的婚礼</h2>
+              <div class="active-weddings" id="activeWeddings">
+                <p class="empty-text">暂无正在进行的婚礼</p>
+              </div>
+            </div>
+
+            <div class="home-section">
+              <h2>📢 最新公告</h2>
+              <div class="announcement-list" id="announcementList">
+                <p class="empty-text">暂无公告</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 求婚 -->
+      <section class="tab-content" id="tab-proposal">
+        <div class="proposal-container">
+          <h2>💍 求婚系统</h2>
+          <p class="section-desc">选择你的意中人和定情信物，开启一段浪漫的姻缘！</p>
+
+          <div class="proposal-form">
+            <div class="form-group">
+              <label>选择求婚对象</label>
+              <select id="proposalTarget" class="form-select"></select>
+              <div class="intimacy-display" id="intimacyDisplay">
+                <span>亲密度：</span>
+                <div class="intimacy-bar">
+                  <div class="intimacy-fill" id="intimacyFill" style="width: 0%"></div>
+                </div>
+                <span id="intimacyValue">0</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>选择定情信物</label>
+              <div class="token-grid" id="tokenGrid"></div>
+            </div>
+
+            <div class="success-rate-display">
+              <div class="rate-info">
+                <span>预计成功率：</span>
+                <span class="rate-value" id="successRate">0%</span>
+              </div>
+              <div class="event-hint" id="eventHint">💫 求婚时有概率触发特殊事件！</div>
+            </div>
+
+            <button class="btn btn-primary btn-large" id="proposeBtn">💍 发起求婚</button>
+          </div>
+
+          <div class="proposal-list-section">
+            <h3>📨 待处理的求婚</h3>
+            <div class="proposal-list" id="proposalList">
+              <p class="empty-text">暂无待处理的求婚</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 婚礼 -->
+      <section class="tab-content" id="tab-wedding">
+        <div class="wedding-container">
+          <h2>🎊 婚礼筹备</h2>
+          <p class="section-desc">选择婚礼风格，布置礼堂，举办一场难忘的婚礼！</p>
+
+          <div class="wedding-planner">
+            <div class="planner-section">
+              <h3>🎨 婚礼风格</h3>
+              <div class="style-grid" id="styleGrid"></div>
+            </div>
+
+            <div class="planner-section">
+              <h3>🌸 装饰布置</h3>
+              <div class="decoration-grid" id="decorationGrid"></div>
+            </div>
+
+            <div class="planner-summary">
+              <h3>📋 婚礼清单</h3>
+              <div class="summary-item">
+                <span>豪华度：</span>
+                <span class="luxury-value" id="luxuryScore">0</span>
+              </div>
+              <div class="summary-item">
+                <span>预计礼金：</span>
+                <span class="gift-value" id="guestGift">0 金币</span>
+              </div>
+              <div class="summary-item total">
+                <span>总费用：</span>
+                <span class="cost-value" id="totalCost">0 金币</span>
+              </div>
+              <button class="btn btn-primary btn-large" id="planWeddingBtn">🎉 开始筹备婚礼</button>
+            </div>
+          </div>
+
+          <div class="wedding-hall-section">
+            <h3>👰 婚礼现场</h3>
+            <div class="wedding-hall" id="weddingHall">
+              <p class="empty-text">暂无正在进行的婚礼，去求婚并开始筹备吧！</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 婚后 -->
+      <section class="tab-content" id="tab-marriage">
+        <div class="marriage-container">
+          <h2>💕 婚后生活</h2>
+          <p class="section-desc">与伴侣共同成长，解锁双人技能，挑战专属副本！</p>
+
+          <div id="marriageContent">
+            <p class="empty-text">你还没有结婚，快去寻找你的另一半吧！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 公会 -->
+      <section class="tab-content" id="tab-guild">
+        <div class="guild-container">
+          <h2>🏰 公会婚庆堂</h2>
+          <p class="section-desc">加入公会，共建联合婚庆堂，享受更多福利！</p>
+
+          <div id="guildContent">
+            <div class="guild-list-section">
+              <h3>🏰 公会列表</h3>
+              <div class="guild-list" id="guildList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 排行榜 -->
+      <section class="tab-content" id="tab-ranking">
+        <div class="ranking-container">
+          <h2>🏆 全服排行榜</h2>
+          
+          <div class="ranking-tabs">
+            <button class="ranking-tab active" data-ranking="loveValue">💕 恩爱值榜</button>
+            <button class="ranking-tab" data-ranking="weddingCount">💒 婚礼次数榜</button>
+            <button class="ranking-tab" data-ranking="guildContribution">🏰 公会贡献榜</button>
+          </div>
+
+          <div class="ranking-list" id="rankingList"></div>
+        </div>
+      </section>
+
+      <!-- 报告 -->
+      <section class="tab-content" id="tab-report">
+        <div class="report-container">
+          <h2>📊 姻缘周报</h2>
+          <p class="section-desc">查看全服婚姻数据，了解婚礼趋势！</p>
+
+          <div class="report-grid">
+            <div class="report-card">
+              <h3>🎨 婚礼风格热力图</h3>
+              <div class="chart-container">
+                <canvas id="styleHeatmap"></canvas>
+              </div>
+            </div>
+
+            <div class="report-card">
+              <h3>📈 恩爱值趋势</h3>
+              <div class="chart-container">
+                <canvas id="loveTrendChart"></canvas>
+              </div>
+            </div>
+
+            <div class="report-card">
+              <h3>⚡ 恩爱值雷达图</h3>
+              <div class="chart-container">
+                <canvas id="radarChart"></canvas>
+              </div>
+            </div>
+
+            <div class="report-card">
+              <h3>💰 交易走势</h3>
+              <div class="chart-container">
+                <canvas id="transactionChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-stats">
+            <div class="report-stat">
+              <span class="stat-label">本周婚礼总数</span>
+              <span class="stat-number" id="reportTotalWeddings">-</span>
+            </div>
+            <div class="report-stat">
+              <span class="stat-label">平均豪华度</span>
+              <span class="stat-number" id="reportAvgLuxury">-</span>
+            </div>
+            <div class="report-stat">
+              <span class="stat-label">总恩爱值</span>
+              <span class="stat-number" id="reportTotalLove">-</span>
+            </div>
+          </div>
+
+          <div class="top-couples-section">
+            <h3>🌟 最佳情侣 TOP 5</h3>
+            <div class="top-couples-list" id="topCouplesList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- 模态框 -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="modal-close" id="modalClose">&times;</span>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
